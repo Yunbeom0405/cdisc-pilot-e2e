@@ -39,8 +39,9 @@ Target standards: SDTMIG v3.4, ADaM-IG 1.3, Define-XML v2.1. The aCRF follows SD
 | define.xml | SDTM and ADaM, Define-XML 2.1 | — | Validated with the data |
 
 - Every remaining P21 warning has a documented decision: [docs/P21-REVIEW.md](docs/P21-REVIEW.md).
-- 16 discrepancies found along the way, each with cause and fix: [docs/QC-LOG.md](docs/QC-LOG.md).
+- 22 discrepancies found along the way, each with cause and fix: [docs/QC-LOG.md](docs/QC-LOG.md).
   Four SAS bugs gave no error or warning and were found only by the SAS vs R comparison.
+  A third, spec-only rebuild of every SDTM and ADaM dataset matched production and found 6 gaps in the spec text.
 - Comparison reports: [output/validation/](output/validation/). TLF output: [output/tlf/](output/tlf/).
 - SAP display list and what is built so far: [docs/TLF-PLAN.md](docs/TLF-PLAN.md).
 
