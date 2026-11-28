@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../define2-1-0.xsl"?>
-<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-11-27T22:57:28" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-11-27T23:50:55" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
   <Study OID="CDISCPILOT01">
     <GlobalVariables>
       <StudyName>CDISCPILOT01</StudyName>
@@ -3698,7 +3698,7 @@
       </MethodDef>
       <MethodDef OID="MT.DS.RECORDS" Name="MT.DS.RECORDS" Type="Computation">
         <Description>
-          <TranslatedText xml:lang="en">Per subject: (1) PROTOCOL MILESTONE / INFORMED CONSENT OBTAINED from dm.CONSENT_DATE - all subjects. (2) PROTOCOL MILESTONE / RANDOMIZED from irt_randomization - randomized subjects. (3) DISPOSITION EVENT / STUDY PARTICIPATION / SCREEN FAILURE from irt_randomization - screen failures. (4) DISPOSITION EVENT / STUDY TREATMENT from ds_summary - one per randomized subject. (5) DISPOSITION EVENT / STUDY PARTICIPATION for randomized subjects: if visits.csv has V201 (Retrieval) dated after the ds_summary visit -&gt; DSDECOD = 'COMPLETED', DSTERM = 'COMPLETED RETRIEVAL VISIT', date/visit of V201; otherwise copy DSTERM, DSDECOD, date and visit from record (4).</TranslatedText>
+          <TranslatedText xml:lang="en">Per subject: (1) PROTOCOL MILESTONE / INFORMED CONSENT OBTAINED from dm.CONSENT_DATE - all subjects. (2) PROTOCOL MILESTONE / RANDOMIZED from irt_randomization - randomized subjects. (3) DISPOSITION EVENT / STUDY PARTICIPATION / SCREEN FAILURE from irt_randomization - screen failures. (4) DISPOSITION EVENT / STUDY TREATMENT from ds_summary - one per randomized subject; VISITNUM/VISIT of the V13 or ET page it is on (matched by folder, not date). (5) DISPOSITION EVENT / STUDY PARTICIPATION for randomized subjects: if visits.csv has V201 (Retrieval) dated after the ds_summary visit -&gt; DSDECOD = 'COMPLETED', DSTERM = 'COMPLETED RETRIEVAL VISIT', date/visit of V201; otherwise copy DSTERM, DSDECOD, date and visit from record (4).</TranslatedText>
         </Description>
       </MethodDef>
       <MethodDef OID="MT.DSTERM" Name="MT.DSTERM" Type="Computation">
@@ -3818,7 +3818,7 @@
       </MethodDef>
       <MethodDef OID="MT.QS.RECORDS" Name="MT.QS.RECORDS" Type="Computation">
         <Description>
-          <TranslatedText xml:lang="en">Transpose qs_mmse (ITEM1-6 -&gt; MMITM01-06, QSSCAT per MMSE section), qs_adas (ITEM01-14 -&gt; ACITM01-14; ACITM10 QSORRESU 's'), qs_cibic (QSCAT 'ADCS-CGIC', QSTESTCD 'ACGC0101'). One record per item; totals are not collected and are not created (derived in ADaM).</TranslatedText>
+          <TranslatedText xml:lang="en">Transpose qs_mmse (ITEM1-6 -&gt; MMITM01-06, QSSCAT per MMSE section: MMITM01-02 ORIENTATION, MMITM03 REGISTRATION, MMITM04 ATTENTION AND CALCULATION, MMITM05 RECALL, MMITM06 LANGUAGE), qs_adas (ITEM01-14 -&gt; ACITM01-14; ACITM10 QSORRESU 's'), qs_cibic (QSCAT 'ADCS-CGIC', QSTESTCD 'ACGC0101'). One record per item; totals are not collected and are not created (derived in ADaM).</TranslatedText>
         </Description>
       </MethodDef>
       <MethodDef OID="MT.QSSTRESN" Name="MT.QSSTRESN" Type="Computation">
@@ -3883,7 +3883,7 @@
       </MethodDef>
       <def:CommentDef OID="COM.RFXENDTC">
         <Description>
-          <TranslatedText xml:lang="en">Collected on the Study Drug Therapy - Date of Final Dose page (Visit 13 p105 / Early Termination p138), exported as final_dose.csv. Null for 2 subjects with no date recorded.</TranslatedText>
+          <TranslatedText xml:lang="en">Collected on the Study Drug Therapy - Date of Final Dose page (Visit 13 p105 / Early Termination p138), exported as final_dose.csv. Null for 6 subjects with no date recorded.</TranslatedText>
         </Description>
       </def:CommentDef>
       <def:CommentDef OID="COM.RACE">

@@ -43,6 +43,9 @@ SAS is the production program, R the independent QC program written from the spe
 | 17 | 1-14 | ADLBC drops HBA1CHGB; spec method and codelist did not say so | Interpretation | Spec | Rebuild from the spec |
 | 18 | 1-14 | ADQSCIBC has LOCF records; spec LOCF method named ACTOT only | Interpretation | Spec | Rebuild from the spec |
 | 19 | 1-14 | ADQSADAS drops NOT DONE item records; not in the spec | Interpretation | Spec | Rebuild from the spec |
+| 20 | 1-15 | QSSCAT values for MMSE not listed in the spec | Interpretation | Spec | Rebuild from the spec |
+| 21 | 1-15 | DS treatment record visit: matched by page, spec did not say (one ET page date differs from the DS date) | Interpretation | Spec | Rebuild from the spec |
+| 22 | 1-15 | COM.RFXENDTC said 2 subjects have no final dose date; there are 6 | Bug | Spec | Rebuild from the spec |
 
 | Found by | Findings |
 |---|---|
@@ -50,7 +53,7 @@ SAS is the production program, R the independent QC program written from the spe
 | Check against the CSR | 1 (7) |
 | Logs, warnings, code review | 5 (3, 4, 9, 11, 14) |
 | P21 | 2 (15, 16) |
-| Rebuild from the spec | 3 (17, 18, 19) |
+| Rebuild from the spec | 6 (17-22) |
 
 Four SAS bugs (8, 10, 12, 13) gave no error or warning and were only visible in the comparison. Finding 7 was in the spec, so both programs agreed; only the CSR check found it.
 
@@ -393,4 +396,36 @@ Differences where P1 follows the spec or the CSR and the Pilot does not:
 - 01-702-1082 has no baseline weight. The Pilot sets BMIBLGR1 to `<25` (missing sorts lowest in SAS); P1 leaves it null.
 - CQ01NAM: the Pilot ADAE also flags DERMATITIS ATOPIC, PHARYNGEAL ERYTHEMA and RASH PAPULAR (5 records), which are not in CSR Table 12-2. P1 uses the 32 CSR terms.
 - TTDE censoring date for 13 subjects without a dermatologic event: the Pilot uses RFENDTC (here the date treatment stopped), P1 uses EOSDT as the spec says. 12 of them attended the retrieval visit after stopping treatment. For 01-710-1083 (died 2013-08-02) P1 uses the death date; the Pilot uses 2013-08-03. That subject's Week 2 visit is dated 2013-08-03 in the Pilot SDTM and carried into the raw data; kept as collected.
+
+---
+
+## 1-15 SDTM: rebuild from raw and check against the Pilot
+
+Each SDTM domain was rebuilt a third time from `raw/`, from the spec text only, and compared to the production datasets.
+
+| Domain | Rows | Result |
+|---|---|---|
+| DM | 306 | 26 of 26 variables match |
+| SV | 3,566 | 11 of 11 match (incl. 7 lab-only unscheduled visits) |
+| DS, SUPPDS, RELREC | 1,120, 3, 190 | 11, 8, 4 of the same match |
+| EX | 591 | 16 of 16 match |
+| AE | 1,190 | 27 of 27 match |
+| MH | 1,818 | 17 of 17 match |
+| VS | 29,648 | 23 of 23 match |
+| QS | 13,525 | 19 of 19 match |
+| SC | 306 | 15 of 15 match |
+| LB | 59,580 | 23 of 23 match |
+
+No program errors. Three spec text gaps (20-22) fixed in the spec and define.xml; data unchanged, P21 SDTM unchanged (55,002 warnings).
+
+DM, AE, DS and SV were also compared to the Pilot SDTM (EX, LB, MH, VS and QS are in 1-5b):
+
+| Domain | Result |
+|---|---|
+| DM | Dates, age, sex, ethnicity and death equal. Differences: screen-failure ARM null (SDTMIG 3.4), ACTARM (finding 7), RACE for 2 subjects (COM.RACE), RFICDTC (null in the Pilot), RFPENDTC (own rule; no SDTM date is after it), RFXENDTC null for 4 subjects whose final dose page is blank |
+| AE | 1,190 records matched on subject, term and start date; coding, severity, seriousness flags and dates equal. The Pilot has one more record (the planted duplicate). 01-716-1063 HYPERHIDROSIS starts on the first dose day: AESTDY = 1 here, 366 in the Pilot |
+| DS | Treatment disposition for 254 subjects: date and visit equal; PROTOCOL VIOLATION is PROTOCOL DEVIATION in current CT |
+| SV | All 3,467 Pilot visit dates are present. 7 more here are lab-only unscheduled visits. Unscheduled and telephone visits are numbered differently (telephone visits are 8.5-11.5 here) |
+
+01-710-1083 died on 2013-08-02; the Early Termination page is dated 2013-08-03 in the source. Kept as collected; a site query in practice.
 
