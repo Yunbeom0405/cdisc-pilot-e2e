@@ -1,7 +1,7 @@
 # Pinnacle 21 review
 
 P21 Community, engine FDA 2508.1, SDTMIG 3.4, CT 2026-03-27. MedDRA and SNOMED are not configured (licensed).
-Second run (after the SV and LB fixes): 0 errors, 55,033 warnings, 1 reject (no define.xml yet; with define.xml the counts are the same and the reject is gone). The first run had 69,554 warnings. Report: `output/validation/p21/p21-sdtm.xlsx`.
+Second run (after the SV and LB fixes): 0 errors, 55,033 warnings, 1 reject (no define.xml yet; with define.xml the counts are the same and the reject is gone). The first run had 69,554 warnings. Third run (TS completed): 55,002 warnings. Report: `output/validation/p21/p21-sdtm.xlsx`.
 
 ## Warnings and decisions
 
@@ -21,7 +21,7 @@ Second run (after the SV and LB fixes): 0 errors, 55,033 warnings, 1 reject (no 
 | SD0027, SD0036, SD1320 | 15 | VS | NOT DONE measurements keep the unit; one temperature has no unit | Keep |
 | SD1331 | 2 | AE | Start `2013-07` is after collection date `2013-06-22` | Keep, as collected |
 | SD0057, SD1076, SD1083 | 160 | all | Expected variables not collected (AEACN, MedDRA codes, SVOCCUR, AEDY) | Keep |
-| TS rules | 36 | TS | Optional trial summary parameters missing | Later |
+| SD1260, SD1312, SD2223 | 5 | TS | No TSVCDVER for SNOMED and UNII codes (release not checked); no PCLAS, xanomeline has no established class. Missing parameters and TSVCDREF values fixed (36 before) | Keep |
 | SD1111, SD1321, SD1485 | 3 | Global | No SE, SUPPAE or LC datasets | Keep |
 
 ## LB standard units

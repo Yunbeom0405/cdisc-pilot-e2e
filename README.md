@@ -33,8 +33,8 @@ Target standards: SDTMIG v3.4, ADaM-IG 1.3, Define-XML v2.1. The aCRF follows SD
 
 | Layer | Scope | SAS vs R | Pinnacle 21 |
 |---|---|---|---|
-| SDTM | 12 domains, plus TA/TE/TV/TI/TS | Match | 0 errors, 55,033 warnings |
-| ADaM | ADSL, ADAE, ADMH, ADVS, ADLBC, ADLBH, ADLBHY, ADQSADAS, ADQSCIBC, ADTTE | Match | 0 errors, 1,536 warnings |
+| SDTM | 12 domains (TA/TE/TV/TI/TS built in Python, not dual-programmed) | Match | 0 errors, 55,002 warnings (24 rules) |
+| ADaM | ADSL, ADAE, ADMH, ADVS, ADLBC, ADLBH, ADLBHY, ADQSADAS, ADQSCIBC, ADTTE | Match | 0 errors, 1,536 warnings (7 rules) |
 | TLF | Tables 14-1.01, 14-2.01, 14-3.01, 14-5.01, A3 (AEs by max severity), 23 (lab shifts), Figures 14-1 and A8 (eDISH) | Match; key results of the first four equal CSR | — |
 | define.xml | SDTM and ADaM, Define-XML 2.1 | — | Validated with the data |
 
@@ -42,7 +42,7 @@ Target standards: SDTMIG v3.4, ADaM-IG 1.3, Define-XML v2.1. The aCRF follows SD
 - 16 discrepancies found along the way, each with cause and fix: [docs/QC-LOG.md](docs/QC-LOG.md).
   Four SAS bugs gave no error or warning and were found only by the SAS vs R comparison.
 - Comparison reports: [output/validation/](output/validation/). TLF output: [output/tlf/](output/tlf/).
-- Planned TLFs not yet built: [docs/TLF-PLAN.md](docs/TLF-PLAN.md).
+- SAP display list and what is built so far: [docs/TLF-PLAN.md](docs/TLF-PLAN.md).
 
 | Kaplan-Meier: time to first dermatologic event | eDISH: peak ALT vs peak bilirubin |
 |---|---|
@@ -75,7 +75,7 @@ docs/              data inventory, raw generation notes, QC log, P21 review, TLF
 
 ## Reproduction
 
-Source and derived data are not redistributed. Get the Pilot package:
+Source data are not redistributed; the derived SDTM and ADaM datasets are in `data/derived/`. Get the Pilot package:
 
 ```bash
 git clone --depth 1 https://github.com/cdisc-org/sdtm-adam-pilot-project.git data/source/cdisc-pilot

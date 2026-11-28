@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../define2-1-0.xsl"?>
-<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-10-02T11:15:49" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-11-27T22:57:28" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
   <Study OID="CDISCPILOT01">
     <GlobalVariables>
       <StudyName>CDISCPILOT01</StudyName>
@@ -2395,13 +2395,13 @@
         </Description>
         <def:Origin Type="Assigned" />
       </ItemDef>
-      <ItemDef OID="IT.TS.TSVCDREF" Name="TSVCDREF" SASFieldName="TSVCDREF" DataType="text" Length="8">
+      <ItemDef OID="IT.TS.TSVCDREF" Name="TSVCDREF" SASFieldName="TSVCDREF" DataType="text" Length="18">
         <Description>
           <TranslatedText xml:lang="en">Name of the Reference Terminology</TranslatedText>
         </Description>
         <def:Origin Type="Assigned" />
       </ItemDef>
-      <ItemDef OID="IT.TS.TSVCDVER" Name="TSVCDVER" SASFieldName="TSVCDVER" DataType="text" Length="18">
+      <ItemDef OID="IT.TS.TSVCDVER" Name="TSVCDVER" SASFieldName="TSVCDVER" DataType="text" Length="10">
         <Description>
           <TranslatedText xml:lang="en">Version of the Reference Terminology</TranslatedText>
         </Description>

@@ -9,7 +9,10 @@ no structural change between 3.2 and 3.4 and pass through as-is. TS changes:
 - TSPARM text aligned to current CT (INDIC, TINDTP).
 - TSVALCD / TSVCDREF / TSVCDVER populated for every CDISC-coded value.
 - TTYPE TSSEQ renumbered 1-3 (source skipped 3).
-- PCLAS value left blank: the source class (NDF-RT, retired) does not fit xanomeline.
+- PCLAS removed: the source class (NDF-RT, retired) does not fit xanomeline.
+- TSVCDREF uses CT terms (CDISC CT, ClinicalTrials.gov); no TSVCDREF on ISO 8601 dates.
+- TDIGRP coded to SNOMED like INDIC. SNOMED and UNII codes have no TSVCDVER (release not checked).
+- FDA-expected parameters added: EXTTIND, NCOHORT, ONGOSIND, PDPSTIND, PDSTIND, PIPIND, RDIND, THERAREA.
 
 TV changes (study VISITNUM scheme): telephone visits 8.1-11.1 -> 8.5-11.5 so that
 unscheduled visits can take previous visit + .1; 501 is the CRF's Adverse Event Follow-up
@@ -59,6 +62,21 @@ TSPARM_CT = {
 }
 
 
+# TSPARMCD, TSPARM, TSVAL, CDISC code
+NEW_PARMS = [
+    ("SDTIGVER", "SDTM IG Version", "3.4", ""),
+    ("SDTMVER", "SDTM Version", "2.0", ""),
+    ("EXTTIND", "Extension Trial Indicator", "N", "C49487"),
+    ("NCOHORT", "Number of Groups/Cohorts", "3", ""),
+    ("ONGOSIND", "Ongoing Study Indicator", "N", "C49487"),
+    ("PDPSTIND", "Pediatric Postmarket Study Indicator", "N", "C49487"),
+    ("PDSTIND", "Pediatric Study Indicator", "N", "C49487"),
+    ("PIPIND", "Pediatric Investigation Plan Indicator", "N", "C49487"),
+    ("RDIND", "Rare Disease Indicator", "N", "C49487"),
+    ("THERAREA", "Therapeutic Area", "NEUROLOGY", ""),
+]
+
+
 def read(name):
     df, meta = pyreadstat.read_xport(SRC / f"{name}.xpt", encoding="latin1")
     return df, meta
@@ -76,19 +94,23 @@ def build_ts(ts):
 
     ts.loc[ts.TSPARMCD == "TTYPE", "TSSEQ"] = range(1, (ts.TSPARMCD == "TTYPE").sum() + 1)
     ts["TSPARM"] = ts.TSPARMCD.map(TSPARM_CT).fillna(ts.TSPARM)
-    ts.loc[ts.TSPARMCD == "PCLAS", ["TSVAL", "TSVALCD", "TSVCDREF"]] = ""
+    ts = ts[ts.TSPARMCD != "PCLAS"].copy()
+    ts.loc[ts.TSVCDREF == "ISO 8601", "TSVCDREF"] = ""
+    ts.loc[ts.TSPARMCD == "REGID", ["TSVCDREF", "TSVCDVER"]] = ["ClinicalTrials.gov", ""]
+    ts.loc[ts.TSPARMCD == "TDIGRP", ["TSVALCD", "TSVCDREF"]] = ["26929004", "SNOMED"]
 
     for (parm, val), code in TS_CODES.items():
         hit = (ts.TSPARMCD == parm) & (ts.TSVAL == val)
         assert hit.sum() == 1, (parm, val)
-        ts.loc[hit, ["TSVALCD", "TSVCDREF", "TSVCDVER"]] = [code, "CDISC", CT_VER]
+        ts.loc[hit, ["TSVALCD", "TSVCDREF", "TSVCDVER"]] = [code, "CDISC CT", CT_VER]
 
-    new = pd.DataFrame({
-        "STUDYID": "CDISCPILOT01", "DOMAIN": "TS", "TSSEQ": 1.0,
-        "TSPARMCD": ["SDTIGVER", "SDTMVER"],
-        "TSPARM": ["SDTM IG Version", "SDTM Version"],
-        "TSVAL": ["3.4", "2.0"],
-    })
+    new = pd.DataFrame(NEW_PARMS, columns=["TSPARMCD", "TSPARM", "TSVAL", "TSVALCD"])
+    coded = new.TSVALCD != ""
+    new.loc[coded, "TSVCDREF"] = "CDISC CT"
+    new.loc[coded, "TSVCDVER"] = CT_VER
+    new.insert(0, "STUDYID", "CDISCPILOT01")
+    new.insert(1, "DOMAIN", "TS")
+    new.insert(2, "TSSEQ", 1.0)
     return pd.concat([ts, new], ignore_index=True).fillna("")
 
 
@@ -114,7 +136,8 @@ def main():
     out, _ = pyreadstat.read_xport(OUT / "ts.xpt")
     assert "AGESPAN" not in set(out.TSPARMCD)
     assert not out.duplicated(["TSPARMCD", "TSSEQ"]).any()
-    assert (out.TSVCDREF == "CDISC").sum() == len(TS_CODES)
+    assert (out.TSVCDREF == "CDISC CT").sum() == len(TS_CODES) + 6
+    assert "PCLAS" not in set(out.TSPARMCD)
 
 
 if __name__ == "__main__":
