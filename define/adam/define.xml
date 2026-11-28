@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../define2-1-0.xsl"?>
-<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.adam" CreationDateTime="2026-10-02T11:18:25" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.adam" CreationDateTime="2026-11-27T23:37:26" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
   <Study OID="CDISCPILOT01">
     <GlobalVariables>
       <StudyName>CDISCPILOT01</StudyName>
@@ -1725,7 +1725,7 @@
         </Description>
         <def:Origin Type="Derived" />
       </ItemDef>
-      <ItemDef OID="IT.ADAE.ADURU" Name="ADURU" SASFieldName="ADURU" DataType="text" Length="3">
+      <ItemDef OID="IT.ADAE.ADURU" Name="ADURU" SASFieldName="ADURU" DataType="text" Length="4">
         <Description>
           <TranslatedText xml:lang="en">Analysis Duration Units</TranslatedText>
         </Description>
@@ -5132,11 +5132,6 @@
             <TranslatedText xml:lang="en">Glucose (mmol/L)</TranslatedText>
           </Decode>
         </CodeListItem>
-        <CodeListItem CodedValue="HBA1CHGB">
-          <Decode>
-            <TranslatedText xml:lang="en">Hemoglobin A1C/Hemoglobin</TranslatedText>
-          </Decode>
-        </CodeListItem>
         <CodeListItem CodedValue="K">
           <Decode>
             <TranslatedText xml:lang="en">Potassium (mmol/L)</TranslatedText>
@@ -5782,7 +5777,7 @@
       </MethodDef>
       <MethodDef OID="MT.ADLBC.PARAM" Name="MT.ADLBC.PARAM" Type="Computation">
         <Description>
-          <TranslatedText xml:lang="en">From LB where LBCAT = 'CHEMISTRY' and LBSTRESN is not null. PARAMCD = LBTESTCD. PARAM = LBTEST || ' (' || LBSTRESU || ')'; just LBTEST when LBSTRESU is null.</TranslatedText>
+          <TranslatedText xml:lang="en">From LB where LBCAT = 'CHEMISTRY' and LBSTRESN is not null. PARAMCD = LBTESTCD. PARAM = LBTEST || ' (' || LBSTRESU || ')'; just LBTEST when LBSTRESU is null. HBA1CHGB (8 records) is not included, as in the Pilot ADLBC.</TranslatedText>
         </Description>
       </MethodDef>
       <MethodDef OID="MT.ADLBH.PARAM" Name="MT.ADLBH.PARAM" Type="Computation">
@@ -5872,7 +5867,7 @@
       </MethodDef>
       <MethodDef OID="MT.ADQSADAS.AVAL" Name="MT.ADQSADAS.AVAL" Type="Computation">
         <Description>
-          <TranslatedText xml:lang="en">Items: QS.QSSTRESN. ACTOT: ADAS-Cog(11) total (SAP 14.1.1, 14.2): sum of QSSTRESN for ACITM01, 02, 04, 05, 06, 07, 08, 11, 12, 13, 14 per USUBJID, VISITNUM, QSDTC (items 03, 09 and 10 belong to ADAS-Cog(14) only). Item maximums: 10, 5, 5, 5, 5, 8, 12, 5, 5, 5, 5 (total 70). If 4 or more items are missing (more than 30%), AVAL is null. If 1 to 3 items are missing, AVAL = sum of present items * 70 / (70 - sum of the maximums of the missing items).</TranslatedText>
+          <TranslatedText xml:lang="en">Items: QS.QSSTRESN; item records with null QSSTRESN (NOT DONE) are not kept. ACTOT: ADAS-Cog(11) total (SAP 14.1.1, 14.2): sum of QSSTRESN for ACITM01, 02, 04, 05, 06, 07, 08, 11, 12, 13, 14 per USUBJID, VISITNUM, QSDTC (items 03, 09 and 10 belong to ADAS-Cog(14) only). Item maximums: 10, 5, 5, 5, 5, 8, 12, 5, 5, 5, 5 (total 70). If 4 or more items are missing (more than 30%), AVAL is null. If 1 to 3 items are missing, AVAL = sum of present items * 70 / (70 - sum of the maximums of the missing items).</TranslatedText>
         </Description>
       </MethodDef>
       <MethodDef OID="MT.ADQSADAS.ABLFL" Name="MT.ADQSADAS.ABLFL" Type="Computation">
@@ -5887,7 +5882,7 @@
       </MethodDef>
       <MethodDef OID="MT.ADQS.LOCF" Name="MT.ADQS.LOCF" Type="Computation">
         <Description>
-          <TranslatedText xml:lang="en">For PARAMCD = 'ACTOT' and EFFFL = 'Y' subjects only: for each post-baseline analysis visit (Week 8, 16, 24) without an ANL01FL = 'Y' record, a new record is added with DTYPE = 'LOCF', AVISIT/AVISITN/AWxxx of the missing visit, and AVAL, ADT, ADY, VISITNUM, VISIT copied from the latest earlier post-baseline ANL01FL = 'Y' record. ANL01FL = 'Y'. The baseline value is not carried forward. DTYPE is null for observed records.</TranslatedText>
+          <TranslatedText xml:lang="en">For PARAMCD = 'ACTOT' (ADQSADAS) and 'CIBIC' (ADQSCIBC), EFFFL = 'Y' subjects only: for each post-baseline analysis visit (Week 8, 16, 24) without an ANL01FL = 'Y' record, a new record is added with DTYPE = 'LOCF', AVISIT/AVISITN/AWxxx of the missing visit, and AVAL, ADT, ADY, VISITNUM, VISIT copied from the latest earlier post-baseline ANL01FL = 'Y' record. ANL01FL = 'Y'. The baseline value is not carried forward. DTYPE is null for observed records.</TranslatedText>
         </Description>
       </MethodDef>
       <MethodDef OID="MT.ADLB.AVALCAT1" Name="MT.ADLB.AVALCAT1" Type="Computation">

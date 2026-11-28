@@ -40,6 +40,9 @@ SAS is the production program, R the independent QC program written from the spe
 | 14 | 1-13 | `_SAME_` used in a `value` format, LB came out empty | Bug | SAS | SAS log (run error) |
 | 15 | 1-13 | Lower limit 5.4E-79 instead of 0, R2A1LO = Inf | Bug | Raw data | P21 (AD0133C) |
 | 16 | 1-13 | ADURU `DAY`, CT value is `DAYS` | Bug | Both | P21 with define.xml (CT2002) |
+| 17 | 1-14 | ADLBC drops HBA1CHGB; spec method and codelist did not say so | Interpretation | Spec | Rebuild from the spec |
+| 18 | 1-14 | ADQSCIBC has LOCF records; spec LOCF method named ACTOT only | Interpretation | Spec | Rebuild from the spec |
+| 19 | 1-14 | ADQSADAS drops NOT DONE item records; not in the spec | Interpretation | Spec | Rebuild from the spec |
 
 | Found by | Findings |
 |---|---|
@@ -47,6 +50,7 @@ SAS is the production program, R the independent QC program written from the spe
 | Check against the CSR | 1 (7) |
 | Logs, warnings, code review | 5 (3, 4, 9, 11, 14) |
 | P21 | 2 (15, 16) |
+| Rebuild from the spec | 3 (17, 18, 19) |
 
 Four SAS bugs (8, 10, 12, 13) gave no error or warning and were only visible in the comparison. Finding 7 was in the spec, so both programs agreed; only the CSR check found it.
 
@@ -344,3 +348,49 @@ The same run found only spec gaps (unit terms, trial design domains, data types,
 ### Result
 
 SDTM 12 domains and ADaM 10 datasets match again (SAS vs R). P21 SDTM warnings went from 69,554 to 55,033 (SD0065 gone); ADaM 5,152 to 1,536. define.xml built and checked against the data. See `docs/P21-REVIEW.md`.
+
+---
+
+## 1-14 ADaM: rebuild from the spec and check against the Pilot
+
+Each ADaM dataset was rebuilt from SDTM a third time, from the spec text only, and compared to the production datasets. The production datasets were then compared to the original Pilot ADaM datasets.
+
+### Rebuild from the spec
+
+| Dataset | Rows | Result |
+|---|---|---|
+| ADSL | 306 | 50 of 50 variables match |
+| ADAE | 1,190 | 50 of 50 match |
+| ADTTE | 508 | 22 of 22 match |
+| ADMH | 1,818 | 20 of 20 match |
+| ADVS | 29,634 | 32 of 32 match |
+| ADLBC, ADLBH | 32,734, 21,919 | 41 of 41 match |
+| ADLBHY | 5,294 | 25 of 25 match |
+| ADQSADAS, ADQSCIBC | 9,943, 726 | 34 of 34, 31 of 31 match |
+
+Three differences in row counts came from the spec, not the programs. SAS and R agreed with each other in all three, and the Pilot does the same:
+
+- 17: both programs drop HBA1CHGB (8 records) from ADLBC, but the method did not say so and the PARAMC codelist listed it.
+- 18: ADQSCIBC has 164 LOCF records, but MT.ADQS.LOCF named ACTOT only.
+- 19: ADQSADAS drops item records with no result (24, QSSTAT = NOT DONE); the method did not say so.
+
+Fixed in the spec, define.xml rebuilt. P21 ADaM unchanged (1,536 warnings).
+
+### Check against the Pilot ADaM
+
+| Dataset | Result |
+|---|---|
+| ADSL (254 subjects) | Population, completer and treatment flags, dates and CUMDOSE equal. Differences below |
+| ADAE (1,190 records, matched on subject, term and order) | Coding, severity, seriousness, relationship and end dates equal |
+| ADQSADAS, Week 8/16/24 ACTOT (702 records) | AVAL, CHG and DTYPE equal. The Pilot has 60 more LOCF records (EFFFL = N subjects, see Open Issue 16) |
+| ADQSCIBC, analysis records (701) | AVAL and DTYPE equal |
+
+Expected differences: the Pilot stores BMIBL, HEIGHTBL, WEIGHTBL and DURDIS rounded to 1 decimal; RACE for one subject (COM.RACE); TRTEMFL N vs null; year-only AE start dates imputed here, missing in the Pilot; LOCF ADT; lab and vital sign structure (the Pilot adds End of Treatment records and uses N/H/L).
+
+Differences where P1 follows the spec or the CSR and the Pilot does not:
+
+- 01-701-1415 BMI 24.96 and 01-710-1183 disease duration 11.99 months. The Pilot groups on the rounded value (25-<30, >=12); P1 groups on the value (<25, <12).
+- 01-702-1082 has no baseline weight. The Pilot sets BMIBLGR1 to `<25` (missing sorts lowest in SAS); P1 leaves it null.
+- CQ01NAM: the Pilot ADAE also flags DERMATITIS ATOPIC, PHARYNGEAL ERYTHEMA and RASH PAPULAR (5 records), which are not in CSR Table 12-2. P1 uses the 32 CSR terms.
+- TTDE censoring date for 13 subjects without a dermatologic event: the Pilot uses RFENDTC (here the date treatment stopped), P1 uses EOSDT as the spec says. 12 of them attended the retrieval visit after stopping treatment. For 01-710-1083 (died 2013-08-02) P1 uses the death date; the Pilot uses 2013-08-03. That subject's Week 2 visit is dated 2013-08-03 in the Pilot SDTM and carried into the raw data; kept as collected.
+
