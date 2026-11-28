@@ -450,6 +450,8 @@ The rebuilds in 1-14 and 1-15 test the programs against the spec. This step test
 
 Fixed in the spec (no data change, P21 unchanged):
 
+- 26: ADSL keeps all 306 screened subjects, recorded as a deviation from SAP 6 (COM.ADSL.POP). All analyses select by ITTFL, SAFFL or EFFFL, so no result changes.
+
 - 23: VSORRESU/VSSTRESU now use VSRESU (C66770), MHSEV uses SEVRS, TI IECAT and TS TSPARMCD/TSPARM/TSVCDREF have codelists; Mandatory = Yes for always populated Required variables (trial design, ADAE coding and start date); roles of EXDOSFRQ, SVPRESP, ETCD, TV ARMCD; labels of IETESTCD and TSVALNF (also in `python/trial_design.py`).
 - SAP notes added to the spec: EFFFL does not test dosing separately (all ITT subjects dosed); windows use ADY as the Pilot does, a literal SAP 8.2 reading moves 3 ADAS-Cog records; TEAE "worsened after first dose" cannot occur in this CRF (no pre-existing condition re-recorded after dosing).
 
@@ -457,6 +459,5 @@ Open, need a SAS rerun (Open Issues in the specs):
 
 - 24: Expected variables are included even when not collected. DM ACTARMUD, AE AEACN and MedDRA codes, SV SVOCCUR are missing (P21 SD0057).
 - 25: ADAE should carry AESTDTC and AEENDTC. P21-REVIEW corrected.
-- 26: ADSL has all 306 screened subjects; the SAP keeps screen failures out of analysis datasets. Either record it as a deviation or drop them from ADSL and rerun Table 14-1.01.
 - SAP 8.1 washout flag for labs after the last dose: washout period not defined, not derived.
 
