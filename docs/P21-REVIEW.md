@@ -46,7 +46,7 @@ First run had 5,152 warnings and a missing define.xml reject; AD0133C (3,616) wa
 | AD0133C | 3,616 | ADLBH | BASO and EOS lower limit was 5.4E-79 instead of 0, so R2A1LO was Inf | Fixed, now 0 |
 | AD0154 | 1,518 | ADVS | Lying and both standing positions are all baseline for the Week 0 visit; no BASETYPE to tell them apart | Keep |
 | AD0018 | 5 | ADSL, ADMH, ADQSADAS, ADQSCIBC, ADTTE, ADAE | Label differs from the standard (ITTFL, STARTDT, AOCCFL) | Keep |
-| AD0047 | 8 | ADAE | MedDRA code variables not present (licensed dictionary) | Keep |
+| AD0047 | 8 | ADAE | 6 MedDRA code variables (licensed dictionary, not delivered) and AESTDTC, AEENDTC (spec gap, Open Issue 20) not present | Keep codes; AESTDTC/AEENDTC open |
 | AD0509 | 1 | ADSL | DISONSDT label has no "Start Date" | Keep |
 | AD1024-AD1026 | 3 | Global | DM, AE, EX not given to the ADaM run | Keep |
 

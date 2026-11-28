@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../define2-1-0.xsl"?>
-<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.adam" CreationDateTime="2026-11-27T23:37:26" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.adam" CreationDateTime="2026-11-28T00:22:16" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
   <Study OID="CDISCPILOT01">
     <GlobalVariables>
       <StudyName>CDISCPILOT01</StudyName>
@@ -578,15 +578,15 @@
         <ItemRef ItemOID="IT.ADAE.TRTEDT" OrderNumber="65" Mandatory="No" />
         <ItemRef ItemOID="IT.ADAE.AESEQ" OrderNumber="66" Mandatory="Yes" KeySequence="3" />
         <ItemRef ItemOID="IT.ADAE.AETERM" OrderNumber="67" Mandatory="Yes" />
-        <ItemRef ItemOID="IT.ADAE.AELLT" OrderNumber="68" Mandatory="No" />
+        <ItemRef ItemOID="IT.ADAE.AELLT" OrderNumber="68" Mandatory="Yes" />
         <ItemRef ItemOID="IT.ADAE.AEDECOD" OrderNumber="69" Mandatory="Yes" />
-        <ItemRef ItemOID="IT.ADAE.AEHLT" OrderNumber="70" Mandatory="No" />
-        <ItemRef ItemOID="IT.ADAE.AEHLGT" OrderNumber="71" Mandatory="No" />
+        <ItemRef ItemOID="IT.ADAE.AEHLT" OrderNumber="70" Mandatory="Yes" />
+        <ItemRef ItemOID="IT.ADAE.AEHLGT" OrderNumber="71" Mandatory="Yes" />
         <ItemRef ItemOID="IT.ADAE.AEBODSYS" OrderNumber="72" Mandatory="Yes" />
-        <ItemRef ItemOID="IT.ADAE.AESOC" OrderNumber="73" Mandatory="No" />
+        <ItemRef ItemOID="IT.ADAE.AESOC" OrderNumber="73" Mandatory="Yes" />
         <ItemRef ItemOID="IT.ADAE.AESEV" OrderNumber="74" Mandatory="No" />
         <ItemRef ItemOID="IT.ADAE.AESEVN" OrderNumber="75" Mandatory="No" MethodOID="MT.ADAE.AESEVN" />
-        <ItemRef ItemOID="IT.ADAE.AESER" OrderNumber="76" Mandatory="No" />
+        <ItemRef ItemOID="IT.ADAE.AESER" OrderNumber="76" Mandatory="Yes" />
         <ItemRef ItemOID="IT.ADAE.AEREL" OrderNumber="77" Mandatory="No" />
         <ItemRef ItemOID="IT.ADAE.RELGR1" OrderNumber="78" Mandatory="No" MethodOID="MT.ADAE.RELGR1" />
         <ItemRef ItemOID="IT.ADAE.AESCAN" OrderNumber="79" Mandatory="No" />
@@ -597,9 +597,9 @@
         <ItemRef ItemOID="IT.ADAE.AESLIFE" OrderNumber="84" Mandatory="No" />
         <ItemRef ItemOID="IT.ADAE.AESOD" OrderNumber="85" Mandatory="No" />
         <ItemRef ItemOID="IT.ADAE.AESMIE" OrderNumber="86" Mandatory="No" />
-        <ItemRef ItemOID="IT.ADAE.ASTDT" OrderNumber="87" Mandatory="No" MethodOID="MT.ADAE.ASTDT" />
+        <ItemRef ItemOID="IT.ADAE.ASTDT" OrderNumber="87" Mandatory="Yes" MethodOID="MT.ADAE.ASTDT" />
         <ItemRef ItemOID="IT.ADAE.ASTDTF" OrderNumber="88" Mandatory="No" MethodOID="MT.ADAE.ASTDT" />
-        <ItemRef ItemOID="IT.ADAE.ASTDY" OrderNumber="89" Mandatory="No" MethodOID="MT.ADAE.DY" />
+        <ItemRef ItemOID="IT.ADAE.ASTDY" OrderNumber="89" Mandatory="Yes" MethodOID="MT.ADAE.DY" />
         <ItemRef ItemOID="IT.ADAE.AENDT" OrderNumber="90" Mandatory="No" MethodOID="MT.ADAE.AENDT" />
         <ItemRef ItemOID="IT.ADAE.AENDY" OrderNumber="91" Mandatory="No" MethodOID="MT.ADAE.DY" />
         <ItemRef ItemOID="IT.ADAE.ADURN" OrderNumber="92" Mandatory="No" MethodOID="MT.ADAE.ADURN" />
@@ -5957,7 +5957,7 @@
       </def:CommentDef>
       <def:CommentDef OID="COM.ADSL.EFFFL">
         <Description>
-          <TranslatedText xml:lang="en">Efficacy population as in the CSR: ITT subjects with baseline and at least one post-baseline ADAS-Cog and CIBIC+ assessment. 234 of 254 subjects.</TranslatedText>
+          <TranslatedText xml:lang="en">Efficacy population as in the CSR: ITT subjects with baseline and at least one post-baseline ADAS-Cog and CIBIC+ assessment. 234 of 254 subjects. The SAP also requires that the subject took study drug; all ITT subjects were dosed (ITTFL = SAFFL), so this is not checked separately. The baseline ADAS-Cog condition is not in the SAP; no subject is excluded by it.</TranslatedText>
         </Description>
       </def:CommentDef>
       <def:CommentDef OID="COM.ADSL.DISONSDT">
@@ -5967,7 +5967,7 @@
       </def:CommentDef>
       <def:CommentDef OID="COM.ADAE.TEAE">
         <Description>
-          <TranslatedText xml:lang="en">All AE records of ADSL subjects are kept. TRTEMFL marks the treatment-emergent ones.</TranslatedText>
+          <TranslatedText xml:lang="en">All AE records of ADSL subjects are kept. TRTEMFL marks the treatment-emergent ones. SAP 11.2 also counts conditions that started before the first dose and worsened or recurred after it. Pre-existing conditions are recorded once at Visit 1 (MH) and none is re-recorded after the first dose, so only the start-date rule is needed.</TranslatedText>
         </Description>
       </def:CommentDef>
       <def:CommentDef OID="COM.ADAE.ASTDT">
@@ -5997,7 +5997,7 @@
       </def:CommentDef>
       <def:CommentDef OID="COM.ADQS.WINDOW">
         <Description>
-          <TranslatedText xml:lang="en">Efficacy records are assigned to analysis visits by study day, not by CRF visit (SAP 8.2). Efficacy analyses use TRTP (planned treatment) and EFFFL.</TranslatedText>
+          <TranslatedText xml:lang="en">Efficacy records are assigned to analysis visits by study day, not by CRF visit (SAP 8.2). Efficacy analyses use TRTP (planned treatment) and EFFFL. SAP 8.2 writes the analysis day as visit date - randomization date with Baseline &lt; 1 and Week 8 from day 2. Randomization and first dose are the same day for all subjects; windows are applied to ADY (first dose = day 1) as in the Pilot ADaM. A literal reading would move 3 ACTOT records (Week 16 -&gt; 8 once, Week 24 -&gt; 16 twice).</TranslatedText>
         </Description>
       </def:CommentDef>
       <def:CommentDef OID="COM.ADAE.DCTRTFL">

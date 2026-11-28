@@ -82,8 +82,12 @@ def read(name):
     return df, meta
 
 
+# SDTMIG 3.4 labels where the source differs
+LABEL_FIX = {"IETESTCD": "Incl/Excl Criterion Short Name", "TSVALNF": "Parameter Value Null Flavor"}
+
+
 def write(df, meta, name):
-    labels = [meta.column_names_to_labels.get(c, c) for c in df.columns]
+    labels = [LABEL_FIX.get(c, meta.column_names_to_labels.get(c, c)) for c in df.columns]
     pyreadstat.write_xport(df, OUT / f"{name}.xpt", table_name=name.upper(),
                            file_label=LABELS[name], column_labels=labels,
                            file_format_version=5)

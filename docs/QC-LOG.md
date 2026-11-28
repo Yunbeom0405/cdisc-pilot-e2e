@@ -46,6 +46,10 @@ SAS is the production program, R the independent QC program written from the spe
 | 20 | 1-15 | QSSCAT values for MMSE not listed in the spec | Interpretation | Spec | Rebuild from the spec |
 | 21 | 1-15 | DS treatment record visit: matched by page, spec did not say (one ET page date differs from the DS date) | Interpretation | Spec | Rebuild from the spec |
 | 22 | 1-15 | COM.RFXENDTC said 2 subjects have no final dose date; there are 6 | Bug | Spec | Rebuild from the spec |
+| 23 | 1-16 | Spec metadata differs from SDTMIG 3.4 (codelists, Mandatory, roles, 2 labels) | Bug | Spec | Spec vs IG metadata |
+| 24 | 1-16 | Expected SDTM variables left out (ACTARMUD, AEACN, AE MedDRA codes, SVOCCUR) | Bug | Spec | Spec vs IG metadata |
+| 25 | 1-16 | ADAE without AESTDTC/AEENDTC; P21-REVIEW called all 8 AD0047 MedDRA codes | Bug | Spec, docs | Spec vs IG metadata |
+| 26 | 1-16 | ADSL keeps screen failures; SAP 6 says analysis datasets do not | Interpretation | Spec | Spec vs SAP |
 
 | Found by | Findings |
 |---|---|
@@ -54,6 +58,7 @@ SAS is the production program, R the independent QC program written from the spe
 | Logs, warnings, code review | 5 (3, 4, 9, 11, 14) |
 | P21 | 2 (15, 16) |
 | Rebuild from the spec | 6 (17-22) |
+| Spec review against IG, CT, SAP, CRF | 4 (23-26) |
 
 Four SAS bugs (8, 10, 12, 13) gave no error or warning and were only visible in the comparison. Finding 7 was in the spec, so both programs agreed; only the CSR check found it.
 
@@ -428,4 +433,30 @@ DM, AE, DS and SV were also compared to the Pilot SDTM (EX, LB, MH, VS and QS ar
 | SV | All 3,467 Pilot visit dates are present. 7 more here are lab-only unscheduled visits. Unscheduled and telephone visits are numbered differently (telephone visits are 8.5-11.5 here) |
 
 01-710-1083 died on 2013-08-02; the Early Termination page is dated 2013-08-03 in the source. Kept as collected; a site query in practice.
+
+---
+
+## 1-16 Spec review against SDTMIG, ADaMIG, CT, SAP and CRF
+
+The rebuilds in 1-14 and 1-15 test the programs against the spec. This step tests the spec itself.
+
+| Check | Source | Result |
+|---|---|---|
+| Variables, labels, roles, codelists, core | SDTMIG 3.4 / ADaMIG 1.3 metadata (P21 FDA 2508.1) | Findings 23-25 |
+| Codelist terms and NCI codes | CDISC CT 2026-03-27 (2025-09-26 for RACE, ETHNIC) | All terms and codes correct; terms outside CT only in extensible codelists, already in P21-REVIEW |
+| Key variables | Datasets sheet | Unique in all 27 datasets |
+| CRF code lists | Blank CRF p7, p106, p121-123, p139 | Origin, AE severity, serious codes, relationship and disposition reasons match the spec |
+| Derivations | SAP sections 6-11 and Appendix 1 | Populations, site pooling, windows, LOCF, ADAS-Cog proration, lab categories, Hy's law, TEAE, baseline visits agree, with the notes below |
+
+Fixed in the spec (no data change, P21 unchanged):
+
+- 23: VSORRESU/VSSTRESU now use VSRESU (C66770), MHSEV uses SEVRS, TI IECAT and TS TSPARMCD/TSPARM/TSVCDREF have codelists; Mandatory = Yes for always populated Required variables (trial design, ADAE coding and start date); roles of EXDOSFRQ, SVPRESP, ETCD, TV ARMCD; labels of IETESTCD and TSVALNF (also in `python/trial_design.py`).
+- SAP notes added to the spec: EFFFL does not test dosing separately (all ITT subjects dosed); windows use ADY as the Pilot does, a literal SAP 8.2 reading moves 3 ADAS-Cog records; TEAE "worsened after first dose" cannot occur in this CRF (no pre-existing condition re-recorded after dosing).
+
+Open, need a SAS rerun (Open Issues in the specs):
+
+- 24: Expected variables are included even when not collected. DM ACTARMUD, AE AEACN and MedDRA codes, SV SVOCCUR are missing (P21 SD0057).
+- 25: ADAE should carry AESTDTC and AEENDTC. P21-REVIEW corrected.
+- 26: ADSL has all 306 screened subjects; the SAP keeps screen failures out of analysis datasets. Either record it as a deviation or drop them from ADSL and rerun Table 14-1.01.
+- SAP 8.1 washout flag for labs after the last dose: washout period not defined, not derived.
 

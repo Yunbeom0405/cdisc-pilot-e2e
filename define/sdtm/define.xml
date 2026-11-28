@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../define2-1-0.xsl"?>
-<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-11-27T23:50:55" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-11-28T00:22:34" Originator="P1 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
   <Study OID="CDISCPILOT01">
     <GlobalVariables>
       <StudyName>CDISCPILOT01</StudyName>
@@ -317,7 +317,7 @@
         <ItemRef ItemOID="IT.EX.EXDOSE" OrderNumber="6" Mandatory="No" MethodOID="MT.EXDOSE" Role="Record Qualifier" />
         <ItemRef ItemOID="IT.EX.EXDOSU" OrderNumber="7" Mandatory="No" Role="Variable Qualifier" />
         <ItemRef ItemOID="IT.EX.EXDOSFRM" OrderNumber="8" Mandatory="No" Role="Variable Qualifier" />
-        <ItemRef ItemOID="IT.EX.EXDOSFRQ" OrderNumber="9" Mandatory="No" Role="Variable Qualifier" />
+        <ItemRef ItemOID="IT.EX.EXDOSFRQ" OrderNumber="9" Mandatory="No" Role="Record Qualifier" />
         <ItemRef ItemOID="IT.EX.EXROUTE" OrderNumber="10" Mandatory="No" Role="Variable Qualifier" />
         <ItemRef ItemOID="IT.EX.VISITNUM" OrderNumber="11" Mandatory="No" MethodOID="MT.VISIT" Role="Timing" />
         <ItemRef ItemOID="IT.EX.VISIT" OrderNumber="12" Mandatory="No" MethodOID="MT.VISIT" Role="Timing" />
@@ -338,7 +338,7 @@
         <ItemRef ItemOID="IT.SV.USUBJID" OrderNumber="3" Mandatory="Yes" KeySequence="2" MethodOID="MT.USUBJID" Role="Identifier" />
         <ItemRef ItemOID="IT.SV.VISITNUM" OrderNumber="4" Mandatory="Yes" KeySequence="3" MethodOID="MT.VISIT" Role="Topic" />
         <ItemRef ItemOID="IT.SV.VISIT" OrderNumber="5" Mandatory="No" MethodOID="MT.VISIT" Role="Synonym Qualifier" />
-        <ItemRef ItemOID="IT.SV.SVPRESP" OrderNumber="6" Mandatory="No" MethodOID="MT.SVPRESP" Role="Record Qualifier" />
+        <ItemRef ItemOID="IT.SV.SVPRESP" OrderNumber="6" Mandatory="No" MethodOID="MT.SVPRESP" Role="Variable Qualifier" />
         <ItemRef ItemOID="IT.SV.SVCNTMOD" OrderNumber="7" Mandatory="No" MethodOID="MT.SVCNTMOD" Role="Record Qualifier" />
         <ItemRef ItemOID="IT.SV.VISITDY" OrderNumber="8" Mandatory="No" MethodOID="MT.VISITDY" Role="Timing" />
         <ItemRef ItemOID="IT.SV.EPOCH" OrderNumber="9" Mandatory="No" MethodOID="MT.EPOCH" Role="Timing" />
@@ -491,13 +491,13 @@
         <ItemRef ItemOID="IT.TA.STUDYID" OrderNumber="1" Mandatory="Yes" KeySequence="1" Role="Identifier" />
         <ItemRef ItemOID="IT.TA.DOMAIN" OrderNumber="2" Mandatory="Yes" Role="Identifier" />
         <ItemRef ItemOID="IT.TA.ARMCD" OrderNumber="3" Mandatory="Yes" KeySequence="2" Role="Topic" />
-        <ItemRef ItemOID="IT.TA.ARM" OrderNumber="4" Mandatory="No" Role="Synonym Qualifier" />
+        <ItemRef ItemOID="IT.TA.ARM" OrderNumber="4" Mandatory="Yes" Role="Synonym Qualifier" />
         <ItemRef ItemOID="IT.TA.TAETORD" OrderNumber="5" Mandatory="Yes" KeySequence="3" Role="Timing" />
-        <ItemRef ItemOID="IT.TA.ETCD" OrderNumber="6" Mandatory="No" Role="Record Qualifier" />
+        <ItemRef ItemOID="IT.TA.ETCD" OrderNumber="6" Mandatory="Yes" Role="Record Qualifier" />
         <ItemRef ItemOID="IT.TA.ELEMENT" OrderNumber="7" Mandatory="No" Role="Synonym Qualifier" />
         <ItemRef ItemOID="IT.TA.TABRANCH" OrderNumber="8" Mandatory="No" Role="Rule" />
         <ItemRef ItemOID="IT.TA.TATRANS" OrderNumber="9" Mandatory="No" Role="Rule" />
-        <ItemRef ItemOID="IT.TA.EPOCH" OrderNumber="10" Mandatory="No" Role="Timing" />
+        <ItemRef ItemOID="IT.TA.EPOCH" OrderNumber="10" Mandatory="Yes" Role="Timing" />
         <def:Class Name="TRIAL DESIGN" />
       </ItemGroupDef>
       <ItemGroupDef OID="IG.TE" Name="TE" Repeating="Yes" IsReferenceData="No" SASDatasetName="TE" Purpose="Tabulation" def:Structure="One record per planned Element" def:ArchiveLocationID="LF.TE" def:StandardOID="STD.SDTMIG">
@@ -506,9 +506,9 @@
         </Description>
         <ItemRef ItemOID="IT.TE.STUDYID" OrderNumber="1" Mandatory="Yes" KeySequence="1" Role="Identifier" />
         <ItemRef ItemOID="IT.TE.DOMAIN" OrderNumber="2" Mandatory="Yes" Role="Identifier" />
-        <ItemRef ItemOID="IT.TE.ETCD" OrderNumber="3" Mandatory="Yes" KeySequence="2" Role="Record Qualifier" />
-        <ItemRef ItemOID="IT.TE.ELEMENT" OrderNumber="4" Mandatory="No" Role="Synonym Qualifier" />
-        <ItemRef ItemOID="IT.TE.TESTRL" OrderNumber="5" Mandatory="No" Role="Rule" />
+        <ItemRef ItemOID="IT.TE.ETCD" OrderNumber="3" Mandatory="Yes" KeySequence="2" Role="Topic" />
+        <ItemRef ItemOID="IT.TE.ELEMENT" OrderNumber="4" Mandatory="Yes" Role="Synonym Qualifier" />
+        <ItemRef ItemOID="IT.TE.TESTRL" OrderNumber="5" Mandatory="Yes" Role="Rule" />
         <ItemRef ItemOID="IT.TE.TEENRL" OrderNumber="6" Mandatory="No" Role="Rule" />
         <ItemRef ItemOID="IT.TE.TEDUR" OrderNumber="7" Mandatory="No" Role="Timing" />
         <def:Class Name="TRIAL DESIGN" />
@@ -520,10 +520,10 @@
         <ItemRef ItemOID="IT.TV.STUDYID" OrderNumber="1" Mandatory="Yes" KeySequence="1" Role="Identifier" />
         <ItemRef ItemOID="IT.TV.DOMAIN" OrderNumber="2" Mandatory="Yes" Role="Identifier" />
         <ItemRef ItemOID="IT.TV.VISITNUM" OrderNumber="3" Mandatory="Yes" KeySequence="2" Role="Topic" />
-        <ItemRef ItemOID="IT.TV.VISIT" OrderNumber="4" Mandatory="No" Role="Synonym Qualifier" />
+        <ItemRef ItemOID="IT.TV.VISIT" OrderNumber="4" Mandatory="Yes" Role="Synonym Qualifier" />
         <ItemRef ItemOID="IT.TV.VISITDY" OrderNumber="5" Mandatory="No" Role="Timing" />
-        <ItemRef ItemOID="IT.TV.ARMCD" OrderNumber="6" Mandatory="Yes" KeySequence="3" Role="Topic" />
-        <ItemRef ItemOID="IT.TV.TVSTRL" OrderNumber="7" Mandatory="No" Role="Rule" />
+        <ItemRef ItemOID="IT.TV.ARMCD" OrderNumber="6" Mandatory="Yes" KeySequence="3" Role="Record Qualifier" />
+        <ItemRef ItemOID="IT.TV.TVSTRL" OrderNumber="7" Mandatory="Yes" Role="Rule" />
         <ItemRef ItemOID="IT.TV.TVENRL" OrderNumber="8" Mandatory="No" Role="Rule" />
         <def:Class Name="TRIAL DESIGN" />
       </ItemGroupDef>
@@ -534,8 +534,8 @@
         <ItemRef ItemOID="IT.TI.STUDYID" OrderNumber="1" Mandatory="Yes" KeySequence="1" Role="Identifier" />
         <ItemRef ItemOID="IT.TI.DOMAIN" OrderNumber="2" Mandatory="Yes" Role="Identifier" />
         <ItemRef ItemOID="IT.TI.IETESTCD" OrderNumber="3" Mandatory="Yes" KeySequence="2" Role="Topic" />
-        <ItemRef ItemOID="IT.TI.IETEST" OrderNumber="4" Mandatory="No" Role="Synonym Qualifier" />
-        <ItemRef ItemOID="IT.TI.IECAT" OrderNumber="5" Mandatory="No" Role="Grouping Qualifier" />
+        <ItemRef ItemOID="IT.TI.IETEST" OrderNumber="4" Mandatory="Yes" Role="Synonym Qualifier" />
+        <ItemRef ItemOID="IT.TI.IECAT" OrderNumber="5" Mandatory="Yes" Role="Grouping Qualifier" />
         <def:Class Name="TRIAL DESIGN" />
       </ItemGroupDef>
       <ItemGroupDef OID="IG.TS" Name="TS" Repeating="Yes" IsReferenceData="No" SASDatasetName="TS" Purpose="Tabulation" def:Structure="One record per trial summary parameter value" def:ArchiveLocationID="LF.TS" def:StandardOID="STD.SDTMIG">
@@ -546,7 +546,7 @@
         <ItemRef ItemOID="IT.TS.DOMAIN" OrderNumber="2" Mandatory="Yes" Role="Identifier" />
         <ItemRef ItemOID="IT.TS.TSSEQ" OrderNumber="3" Mandatory="Yes" KeySequence="3" Role="Identifier" />
         <ItemRef ItemOID="IT.TS.TSPARMCD" OrderNumber="4" Mandatory="Yes" KeySequence="2" Role="Topic" />
-        <ItemRef ItemOID="IT.TS.TSPARM" OrderNumber="5" Mandatory="No" Role="Synonym Qualifier" />
+        <ItemRef ItemOID="IT.TS.TSPARM" OrderNumber="5" Mandatory="Yes" Role="Synonym Qualifier" />
         <ItemRef ItemOID="IT.TS.TSVAL" OrderNumber="6" Mandatory="No" Role="Result Qualifier" />
         <ItemRef ItemOID="IT.TS.TSVALNF" OrderNumber="7" Mandatory="No" Role="Result Qualifier" />
         <ItemRef ItemOID="IT.TS.TSVALCD" OrderNumber="8" Mandatory="No" Role="Result Qualifier" />
@@ -1513,7 +1513,7 @@
         <Description>
           <TranslatedText xml:lang="en">Severity/Intensity</TranslatedText>
         </Description>
-        <CodeListRef CodeListOID="CL.AESEV" />
+        <CodeListRef CodeListOID="CL.SEVRS" />
         <def:Origin Type="Collected" Source="Investigator">
           <def:DocumentRef leafID="LF.ACRF">
             <def:PDFPageRef Type="PhysicalRef" PageRefs="121 122 123" />
@@ -1632,7 +1632,7 @@
         <Description>
           <TranslatedText xml:lang="en">Original Units</TranslatedText>
         </Description>
-        <CodeListRef CodeListOID="CL.UNIT" />
+        <CodeListRef CodeListOID="CL.VSRESU" />
         <def:Origin Type="Collected" Source="Investigator">
           <def:DocumentRef leafID="LF.ACRF">
             <def:PDFPageRef Type="PhysicalRef" PageRefs="16 17 22 23 30 33 39 45 50 55 64 70 79 85 96 102 114 135" />
@@ -1655,7 +1655,7 @@
         <Description>
           <TranslatedText xml:lang="en">Standard Units</TranslatedText>
         </Description>
-        <CodeListRef CodeListOID="CL.UNIT" />
+        <CodeListRef CodeListOID="CL.VSRESU" />
         <def:Origin Type="Derived" />
       </ItemDef>
       <ItemDef OID="IT.VS.VSSTAT" Name="VSSTAT" SASFieldName="VSSTAT" DataType="text" Length="8">
@@ -2331,7 +2331,7 @@
       </ItemDef>
       <ItemDef OID="IT.TI.IETESTCD" Name="IETESTCD" SASFieldName="IETESTCD" DataType="text" Length="6">
         <Description>
-          <TranslatedText xml:lang="en">Inclusion/Exclusion Criterion Short Name</TranslatedText>
+          <TranslatedText xml:lang="en">Incl/Excl Criterion Short Name</TranslatedText>
         </Description>
         <def:Origin Type="Assigned" />
       </ItemDef>
@@ -2345,6 +2345,7 @@
         <Description>
           <TranslatedText xml:lang="en">Inclusion/Exclusion Category</TranslatedText>
         </Description>
+        <CodeListRef CodeListOID="CL.IECAT" />
         <def:Origin Type="Assigned" />
       </ItemDef>
       <ItemDef OID="IT.TS.STUDYID" Name="STUDYID" SASFieldName="STUDYID" DataType="text" Length="12">
@@ -2369,12 +2370,14 @@
         <Description>
           <TranslatedText xml:lang="en">Trial Summary Parameter Short Name</TranslatedText>
         </Description>
+        <CodeListRef CodeListOID="CL.TSPARMCD" />
         <def:Origin Type="Assigned" />
       </ItemDef>
       <ItemDef OID="IT.TS.TSPARM" Name="TSPARM" SASFieldName="TSPARM" DataType="text" Length="40">
         <Description>
           <TranslatedText xml:lang="en">Trial Summary Parameter</TranslatedText>
         </Description>
+        <CodeListRef CodeListOID="CL.TSPARM" />
         <def:Origin Type="Assigned" />
       </ItemDef>
       <ItemDef OID="IT.TS.TSVAL" Name="TSVAL" SASFieldName="TSVAL" DataType="text" Length="179">
@@ -2385,7 +2388,7 @@
       </ItemDef>
       <ItemDef OID="IT.TS.TSVALNF" Name="TSVALNF" SASFieldName="TSVALNF" DataType="text" Length="4">
         <Description>
-          <TranslatedText xml:lang="en">Parameter Null Flavor</TranslatedText>
+          <TranslatedText xml:lang="en">Parameter Value Null Flavor</TranslatedText>
         </Description>
         <def:Origin Type="Assigned" />
       </ItemDef>
@@ -2399,6 +2402,7 @@
         <Description>
           <TranslatedText xml:lang="en">Name of the Reference Terminology</TranslatedText>
         </Description>
+        <CodeListRef CodeListOID="CL.DICTNAM" />
         <def:Origin Type="Assigned" />
       </ItemDef>
       <ItemDef OID="IT.TS.TSVCDVER" Name="TSVCDVER" SASFieldName="TSVCDVER" DataType="text" Length="10">
@@ -3590,6 +3594,366 @@
           <Alias Context="nci:ExtCodeID" Name="C122393" />
         </EnumeratedItem>
         <Alias Context="nci:ExtCodeID" Name="C103330" />
+      </CodeList>
+      <CodeList OID="CL.VSRESU" Name="Units for Vital Signs Results" DataType="text" def:StandardOID="STD.CT.SDTM">
+        <EnumeratedItem CodedValue="beats/min">
+          <Alias Context="nci:ExtCodeID" Name="C49673" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="mmHg">
+          <Alias Context="nci:ExtCodeID" Name="C49670" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="kg">
+          <Alias Context="nci:ExtCodeID" Name="C28252" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="LB">
+          <Alias Context="nci:ExtCodeID" Name="C48531" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="in">
+          <Alias Context="nci:ExtCodeID" Name="C48500" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="cm">
+          <Alias Context="nci:ExtCodeID" Name="C49668" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="F">
+          <Alias Context="nci:ExtCodeID" Name="C44277" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="C">
+          <Alias Context="nci:ExtCodeID" Name="C42559" />
+        </EnumeratedItem>
+        <Alias Context="nci:ExtCodeID" Name="C66770" />
+      </CodeList>
+      <CodeList OID="CL.SEVRS" Name="Severity Response" DataType="text" def:StandardOID="STD.CT.SDTM">
+        <EnumeratedItem CodedValue="MILD">
+          <Alias Context="nci:ExtCodeID" Name="C70666" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="MODERATE">
+          <Alias Context="nci:ExtCodeID" Name="C61376" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SEVERE">
+          <Alias Context="nci:ExtCodeID" Name="C70667" />
+        </EnumeratedItem>
+        <Alias Context="nci:ExtCodeID" Name="C165643" />
+      </CodeList>
+      <CodeList OID="CL.IECAT" Name="Category of Inclusion/Exclusion" DataType="text" def:StandardOID="STD.CT.SDTM">
+        <EnumeratedItem CodedValue="INCLUSION">
+          <Alias Context="nci:ExtCodeID" Name="C25532" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="EXCLUSION">
+          <Alias Context="nci:ExtCodeID" Name="C25370" />
+        </EnumeratedItem>
+        <Alias Context="nci:ExtCodeID" Name="C66797" />
+      </CodeList>
+      <CodeList OID="CL.TSPARMCD" Name="Trial Summary Parameter Test Code" DataType="text" def:StandardOID="STD.CT.SDTM">
+        <EnumeratedItem CodedValue="ACTSUB">
+          <Alias Context="nci:ExtCodeID" Name="C98703" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="ADAPT">
+          <Alias Context="nci:ExtCodeID" Name="C146995" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="ADDON">
+          <Alias Context="nci:ExtCodeID" Name="C49703" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="AGEMAX">
+          <Alias Context="nci:ExtCodeID" Name="C49694" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="AGEMIN">
+          <Alias Context="nci:ExtCodeID" Name="C49693" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="DCUTDESC">
+          <Alias Context="nci:ExtCodeID" Name="C98718" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="DCUTDTC">
+          <Alias Context="nci:ExtCodeID" Name="C98717" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="DOSE">
+          <Alias Context="nci:ExtCodeID" Name="C25488" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="DOSFRQ">
+          <Alias Context="nci:ExtCodeID" Name="C89081" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="DOSU">
+          <Alias Context="nci:ExtCodeID" Name="C73558" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="EXTTIND">
+          <Alias Context="nci:ExtCodeID" Name="C139274" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="FCNTRY">
+          <Alias Context="nci:ExtCodeID" Name="C98770" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="HLTSUBJI">
+          <Alias Context="nci:ExtCodeID" Name="C98737" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="INDIC">
+          <Alias Context="nci:ExtCodeID" Name="C112038" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="INTMODEL">
+          <Alias Context="nci:ExtCodeID" Name="C98746" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="INTTYPE">
+          <Alias Context="nci:ExtCodeID" Name="C98747" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="LENGTH">
+          <Alias Context="nci:ExtCodeID" Name="C49697" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="NARMS">
+          <Alias Context="nci:ExtCodeID" Name="C98771" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="NCOHORT">
+          <Alias Context="nci:ExtCodeID" Name="C126063" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="OBJPRIM">
+          <Alias Context="nci:ExtCodeID" Name="C85826" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="OBJSEC">
+          <Alias Context="nci:ExtCodeID" Name="C85827" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="ONGOSIND">
+          <Alias Context="nci:ExtCodeID" Name="C204699" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="OUTMSPRI">
+          <Alias Context="nci:ExtCodeID" Name="C98772" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="PDPSTIND">
+          <Alias Context="nci:ExtCodeID" Name="C123631" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="PDSTIND">
+          <Alias Context="nci:ExtCodeID" Name="C123632" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="PIPIND">
+          <Alias Context="nci:ExtCodeID" Name="C126069" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="PLANSUB">
+          <Alias Context="nci:ExtCodeID" Name="C49692" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="RANDOM">
+          <Alias Context="nci:ExtCodeID" Name="C25196" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="RDIND">
+          <Alias Context="nci:ExtCodeID" Name="C126070" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="REGID">
+          <Alias Context="nci:ExtCodeID" Name="C98714" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="ROUTE">
+          <Alias Context="nci:ExtCodeID" Name="C38114" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SDTIGVER">
+          <Alias Context="nci:ExtCodeID" Name="C156604" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SDTMVER">
+          <Alias Context="nci:ExtCodeID" Name="C156605" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SENDTC">
+          <Alias Context="nci:ExtCodeID" Name="C90462" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SEXPOP">
+          <Alias Context="nci:ExtCodeID" Name="C49696" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SPONSOR">
+          <Alias Context="nci:ExtCodeID" Name="C70793" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SSTDTC">
+          <Alias Context="nci:ExtCodeID" Name="C69208" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="STOPRULE">
+          <Alias Context="nci:ExtCodeID" Name="C49698" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="STYPE">
+          <Alias Context="nci:ExtCodeID" Name="C142175" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TBLIND">
+          <Alias Context="nci:ExtCodeID" Name="C49658" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TCNTRL">
+          <Alias Context="nci:ExtCodeID" Name="C49647" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TDIGRP">
+          <Alias Context="nci:ExtCodeID" Name="C49650" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="THERAREA">
+          <Alias Context="nci:ExtCodeID" Name="C101302" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TINDTP">
+          <Alias Context="nci:ExtCodeID" Name="C49652" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TITLE">
+          <Alias Context="nci:ExtCodeID" Name="C49802" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TPHASE">
+          <Alias Context="nci:ExtCodeID" Name="C48281" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TRT">
+          <Alias Context="nci:ExtCodeID" Name="C41161" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="TTYPE">
+          <Alias Context="nci:ExtCodeID" Name="C49660" />
+        </EnumeratedItem>
+        <Alias Context="nci:ExtCodeID" Name="C66738" />
+      </CodeList>
+      <CodeList OID="CL.TSPARM" Name="Trial Summary Parameter Test Name" DataType="text" def:StandardOID="STD.CT.SDTM">
+        <EnumeratedItem CodedValue="Actual Number of Subjects">
+          <Alias Context="nci:ExtCodeID" Name="C98703" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Adaptive Design">
+          <Alias Context="nci:ExtCodeID" Name="C146995" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Added on to Existing Treatments">
+          <Alias Context="nci:ExtCodeID" Name="C49703" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Clinical Study Sponsor">
+          <Alias Context="nci:ExtCodeID" Name="C70793" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Control Type">
+          <Alias Context="nci:ExtCodeID" Name="C49647" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Data Cutoff Date">
+          <Alias Context="nci:ExtCodeID" Name="C98717" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Data Cutoff Description">
+          <Alias Context="nci:ExtCodeID" Name="C98718" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Diagnosis Group">
+          <Alias Context="nci:ExtCodeID" Name="C49650" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Dose Units">
+          <Alias Context="nci:ExtCodeID" Name="C73558" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Dose per Administration">
+          <Alias Context="nci:ExtCodeID" Name="C25488" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Dosing Frequency">
+          <Alias Context="nci:ExtCodeID" Name="C89081" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Extension Trial Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C139274" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Healthy Subject Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C98737" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Intervention Model">
+          <Alias Context="nci:ExtCodeID" Name="C98746" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Intervention Type">
+          <Alias Context="nci:ExtCodeID" Name="C98747" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Investigational Therapy or Treatment">
+          <Alias Context="nci:ExtCodeID" Name="C41161" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Number of Groups/Cohorts">
+          <Alias Context="nci:ExtCodeID" Name="C126063" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Ongoing Study Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C204699" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Pediatric Investigation Plan Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C126069" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Pediatric Postmarket Study Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C123631" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Pediatric Study Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C123632" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Planned Country of Investigational Sites">
+          <Alias Context="nci:ExtCodeID" Name="C98770" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Planned Maximum Age of Subjects">
+          <Alias Context="nci:ExtCodeID" Name="C49694" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Planned Minimum Age of Subjects">
+          <Alias Context="nci:ExtCodeID" Name="C49693" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Planned Number of Arms">
+          <Alias Context="nci:ExtCodeID" Name="C98771" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Planned Number of Subjects">
+          <Alias Context="nci:ExtCodeID" Name="C49692" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Primary Outcome Measure">
+          <Alias Context="nci:ExtCodeID" Name="C98772" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Rare Disease Indicator">
+          <Alias Context="nci:ExtCodeID" Name="C126070" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Registry Identifier">
+          <Alias Context="nci:ExtCodeID" Name="C98714" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Route of Administration">
+          <Alias Context="nci:ExtCodeID" Name="C38114" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SDTM IG Version">
+          <Alias Context="nci:ExtCodeID" Name="C156604" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SDTM Version">
+          <Alias Context="nci:ExtCodeID" Name="C156605" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Sex of Participants">
+          <Alias Context="nci:ExtCodeID" Name="C49696" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Study End Date">
+          <Alias Context="nci:ExtCodeID" Name="C90462" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Study Start Date">
+          <Alias Context="nci:ExtCodeID" Name="C69208" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Study Stop Rules">
+          <Alias Context="nci:ExtCodeID" Name="C49698" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Study Type">
+          <Alias Context="nci:ExtCodeID" Name="C142175" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Therapeutic Area">
+          <Alias Context="nci:ExtCodeID" Name="C101302" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Blinding Schema">
+          <Alias Context="nci:ExtCodeID" Name="C49658" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Disease/Condition Indication">
+          <Alias Context="nci:ExtCodeID" Name="C112038" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Intent Type">
+          <Alias Context="nci:ExtCodeID" Name="C49652" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Length">
+          <Alias Context="nci:ExtCodeID" Name="C49697" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Phase Classification">
+          <Alias Context="nci:ExtCodeID" Name="C48281" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Primary Objective">
+          <Alias Context="nci:ExtCodeID" Name="C85826" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Secondary Objective">
+          <Alias Context="nci:ExtCodeID" Name="C85827" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Title">
+          <Alias Context="nci:ExtCodeID" Name="C49802" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial Type">
+          <Alias Context="nci:ExtCodeID" Name="C49660" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="Trial is Randomized">
+          <Alias Context="nci:ExtCodeID" Name="C25196" />
+        </EnumeratedItem>
+        <Alias Context="nci:ExtCodeID" Name="C67152" />
+      </CodeList>
+      <CodeList OID="CL.DICTNAM" Name="Dictionary Name" DataType="text" def:StandardOID="STD.CT.SDTM">
+        <EnumeratedItem CodedValue="CDISC CT">
+          <Alias Context="nci:ExtCodeID" Name="C163415" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="ClinicalTrials.gov">
+          <Alias Context="nci:ExtCodeID" Name="C124233" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="ISO 3166">
+          <Alias Context="nci:ExtCodeID" Name="C209537" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="SNOMED">
+          <Alias Context="nci:ExtCodeID" Name="C53489" />
+        </EnumeratedItem>
+        <EnumeratedItem CodedValue="UNII">
+          <Alias Context="nci:ExtCodeID" Name="C163417" />
+        </EnumeratedItem>
+        <Alias Context="nci:ExtCodeID" Name="C66788" />
       </CodeList>
       <MethodDef OID="MT.USUBJID" Name="MT.USUBJID" Type="Computation">
         <Description>
